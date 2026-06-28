@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#fdf2f8,#ede9fe);
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* BALLOONS */
+.balloon{
+  position:absolute;
+  width:80px;height:100px;
+  border-radius:50%;
+  opacity:.18;
+  animation:float 15s ease-in-out infinite;
+}
+.balloon::after{
+  content:'';
+  width:2px;height:60px;
+  background:rgba(0,0,0,.08);
+  position:absolute;bottom:-60px;left:50%;
+}
+.b1{background:#fbcfe8;left:10%;top:85%}
+.b2{background:#c4b5fd;left:30%;top:90%;animation-delay:2s}
+.b3{background:#fde68a;left:65%;top:88%;animation-delay:4s}
+.b4{background:#caffbf;left:85%;top:80%;animation-delay:6s}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-130px)}
+}
+
+/* MAIN BOX */
+.box{
+  background:#fff;
+  max-width:440px;
+  width:90%;
+  padding:45px 38px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,.10);
+}
+
+/* PROGRESS DOTS */
+.progress{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:18px;
+}
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#e5e7eb;
+}
+.dot.active{
+  background:#f9a8d4;
+}
+
+/* TITLE */
+h2{
+  margin:0 0 8px;
+  font-size:22px;
+  color:#374151;
+}
+.sub{
+  font-size:14px;
+  color:#9ca3af;
+  margin-bottom:28px;
+}
+
+/* BUTTON GRID */
+.buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:26px;
+}
+.buttons button{
+  padding:14px;
+  border-radius:18px;
+  border:none;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  color:#fff;
+  background:linear-gradient(135deg,#f9a8d4,#c4b5fd);
+}
+
+/* HEARTBEAT */
+.buttons button.active{
+  animation:heartbeat 1.3s infinite;
+  outline:3px solid #fbcfe8;
+}
+@keyframes heartbeat{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.05)}
+  40%{transform:scale(1)}
+  60%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+
+/* MESSAGE */
+.message{
+  color:#374151;
+  font-size:16px;
+  line-height:1.9;
+  display:none;
+  margin-bottom:24px;
+}
+.message.active{
+  display:block;
+  background:rgba(244,114,182,0.12);
+  padding:16px 14px;
+  border-radius:18px;
+}
+
+/* ACTION BUTTONS */
+.actions{
+  display:flex;
+  gap:12px;
+}
+.actions button{
+  flex:1;
+  padding:14px;
+  border-radius:20px;
+  border:none;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+}
+.back{
+  background:#f3f4f6;
+  color:#6b7280;
+}
+.next{
+  background:#e5e7eb;
+  color:#9ca3af;
+  cursor:not-allowed;
+}
+.next.enabled{
+  background:linear-gradient(135deg,#f9a8d4,#c4b5fd);
+  color:#fff;
+  cursor:pointer;
+}
+
+@media(max-width:480px){
+  .box{padding:40px 30px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BALLOONS -->
+<div class="balloon b1"></div>
+<div class="balloon b2"></div>
+<div class="balloon b3"></div>
+<div class="balloon b4"></div>
+
+<div class="box">
+
+  <!-- PROGRESS DOTS -->
+  <div class="progress">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <h2>I will be here for you 🤍</h2>
+  <div class="sub">Choose what you’re feeling right now</div>
+
+  <div class="buttons">
+    <button onclick="show('happy',this)">😊 Happy</button>
+    <button onclick="show('sad',this)">😔 Sad</button>
+    <button onclick="show('angry',this)">😠 Angry</button>
+    <button onclick="show('overwhelmed',this)">🔥 Overwhelmed</button>
+  </div>
+
+  <div class="message" id="msg"></div>
+
+  <div class="actions">
+    <button class="back" onclick="back()">Back</button>
+    <button class="next" id="nextBtn" onclick="next()">Continue</button>
+  </div>
+</div>
+
+<script>
+const messages={
+  sad:"When you feel sad,<br>I won’t rush you.<br>I’ll stay quietly until it feels lighter.",
+  happy:"When you feel happy,<br>I’ll celebrate softly —<br>even if I’m not the reason.",
+  angry:"When anger rises,<br>pause and breathe.<br>I’m still here, listening.",
+  overwhelmed:"When everything feels too much,<br>you don’t have to handle it alone.<br>I’m right here."
+};
+
+function show(type,btn){
+  document.querySelectorAll(".buttons button")
+    .forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+
+  const msg=document.getElementById("msg");
+  msg.innerHTML=messages[type];
+  msg.classList.add("active");
+
+  const nextBtn=document.getElementById("nextBtn");
+  nextBtn.classList.add("enabled");
+  nextBtn.disabled=false;
+}
+
+function next(){
+  window.location.href="memories.html";
+}
+function back(){
+  window.location.href="feelings.html";
+}
+</script>
+
+</body>
+</html>

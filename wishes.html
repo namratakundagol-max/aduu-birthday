@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Today</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fdf2f8, #ede9fe);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* SOFT BALLOONS */
+.balloon {
+  position: absolute;
+  width: 80px;
+  height: 100px;
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: float 14s ease-in-out infinite;
+}
+.balloon::after {
+  content: '';
+  width: 2px;
+  height: 60px;
+  background: rgba(0,0,0,0.08);
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+}
+.b1 { background: #fbcfe8; left: 10%; top: 80%; }
+.b2 { background: #c4b5fd; left: 30%; top: 90%; animation-delay: 2s; }
+.b3 { background: #fde68a; left: 70%; top: 85%; animation-delay: 4s; }
+.b4 { background: #caffbf; left: 85%; top: 75%; animation-delay: 6s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-120px); }
+}
+
+/* CENTER BOX */
+.box {
+  background: #ffffff;
+  max-width: 420px;
+  width: 90%;
+  padding: 45px 40px;
+  border-radius: 26px;
+  text-align: center;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.12);
+  z-index: 2;
+  animation: softIn 1.4s ease;
+}
+
+/* HEADINGS */
+h1 {
+  font-size: 30px;
+  color: #111827;
+  margin-bottom: 8px;
+}
+h3 {
+  font-size: 18px;
+  color: #6b7280;
+  margin-bottom: 22px;
+}
+
+/* MESSAGE */
+.msg {
+  font-size: 18px;
+  line-height: 2;
+  color: #374151;
+  white-space: pre-line;
+  margin-bottom: 30px;
+}
+
+/* PROGRESS DOTS */
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e5e7eb;
+}
+.dot.active {
+  background: #c4b5fd;
+}
+
+/* BUTTONS */
+.actions {
+  display: flex;
+  gap: 12px;
+}
+button {
+  flex: 1;
+  padding: 16px;
+  border-radius: 20px;
+  border: none;
+  background: linear-gradient(135deg, #f9a8d4, #c4b5fd);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* RIPPLE */
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.25);
+  opacity: 0;
+}
+button:active::after {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* BACK BUTTON */
+.back {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+/* CONFETTI (VERY SUBTLE) */
+.confetti {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  top: -10px;
+  opacity: 0.6;
+  animation: fall 3.5s linear forwards;
+}
+.c1 { left: 25%; background: #f9a8d4; }
+.c2 { left: 50%; background: #c4b5fd; animation-delay: .4s; }
+.c3 { left: 75%; background: #fde68a; animation-delay: .8s; }
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(180deg); opacity: 0; }
+}
+
+/* ANIMATIONS */
+@keyframes softIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+@media(max-width: 480px) {
+  .box { padding: 40px 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SUBTLE CONFETTI -->
+<div class="confetti c1"></div>
+<div class="confetti c2"></div>
+<div class="confetti c3"></div>
+
+<!-- BALLOONS -->
+<div class="balloon b1"></div>
+<div class="balloon b2"></div>
+<div class="balloon b3"></div>
+<div class="balloon b4"></div>
+
+<div class="box">
+  <h1>Happy Birthday 🤍</h1>
+  <h3 id="name"></h3>
+
+  <div class="progress">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <p class="msg">
+I hope today feels gentle.  
+No rush. No noise.  
+Just warmth and peace.
+  </p>
+
+  <div class="actions">
+    <button class="back" onclick="back()">Back</button>
+    <button onclick="next()">Read More</button>
+  </div>
+</div>
+
+<script>
+document.getElementById("name").innerText =
+  localStorage.getItem("username") || "";
+
+function next() {
+  window.location.href = "feelings.html";
+}
+function back() {
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

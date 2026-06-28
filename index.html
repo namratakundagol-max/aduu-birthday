@@ -1,0 +1,242 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Greeting Card Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#fff0f6,#eef2ff);
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* CARD WRAPPER */
+.card-wrapper{
+  perspective:1200px;
+}
+
+/* CARD (SLIGHTLY BIGGER) */
+.card{
+  width:400px;        /* was 360px */
+  height:520px;       /* was 480px */
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform 1s ease;
+}
+
+/* OPEN CARD */
+.card.open{
+  transform:rotateY(-180deg);
+}
+
+/* CARD FACE */
+.card-face{
+  position:absolute;
+  inset:0;
+  border-radius:32px;
+  backface-visibility:hidden;
+  background:#ffffff;
+  box-shadow:0 25px 70px rgba(255,182,193,0.35);
+  display:flex;
+  align-items:center;        /* vertical center */
+  justify-content:center;    /* horizontal center */
+  text-align:center;
+  padding:40px;
+}
+
+/* FRONT */
+.front{
+  background:linear-gradient(135deg,#ffb3d9,#c7bfff);
+  color:#ffffff;
+}
+.front h2{
+  font-size:30px;
+  margin-bottom:8px;
+}
+.front p{
+  font-size:15px;
+  opacity:0.9;
+}
+
+/* INSIDE */
+.inside{
+  transform:rotateY(180deg);
+  color:#374151;
+}
+
+/* CENTER CONTENT STACK */
+.inside > div{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+/* MESSAGE */
+.inside p{
+  font-size:18px;
+  margin-bottom:28px;
+  color:#4b5563;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:18px;
+  border-radius:24px;
+  border:1px solid #e5e7eb;
+  font-size:16px;
+  text-align:center;
+  margin-bottom:26px;
+  outline:none;
+  transition:border .3s ease, box-shadow .3s ease;
+}
+input:focus{
+  border-color:#c7bfff;
+  box-shadow:0 0 0 4px rgba(199,191,255,0.2);
+}
+
+/* BUTTON */
+button{
+  padding:18px 38px;
+  border-radius:999px;
+  border:none;
+  background:linear-gradient(135deg,#ffb3d9,#c7bfff);
+  color:#ffffff;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 35px rgba(199,191,255,0.6);
+}
+.bunny{
+    width:140px;
+    display:block;
+    margin:0 auto 15px;
+}
+
+.tap{
+    margin-top:10px;
+    font-size:18px;
+    color:white;
+}
+/* Bunny GIF */
+
+.bunny{
+
+    width:170px;
+
+    margin-bottom:18px;
+
+    animation:float 3s ease-in-out infinite;
+
+}
+
+.bunny2{
+
+    width:130px;
+
+    margin-bottom:18px;
+
+    animation:float 3s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+}
+
+
+</style>
+</head>
+
+<body>
+<div class="card-wrapper">
+
+<div class="card" id="card">
+
+<!-- FRONT -->
+<div class="card-face front">
+    <div>
+
+        <img src="gifs/bunny.png" class="bunny">
+
+        <h2>Just For You 🤍</h2>
+
+        <p class="tap">Tap to Open</p>
+
+    </div>
+</div>
+
+
+<!-- INSIDE -->
+<div class="card-face inside">
+    <div>
+
+        <img src="gifs/bunny2.gif" class="bunny2">
+
+        <p id="msg">
+            Tap the button below to continue ❤️
+        </p>
+
+        <button onclick="login()">
+            Open Card ✨
+        </button>
+
+    </div>
+</div>
+</div> <!-- End of card --> 
+</div> <!-- End of card-wrapper -->
+
+<script>
+
+const card=document.getElementById("card");
+
+card.addEventListener("click",()=>{
+
+if(!card.classList.contains("open")){
+
+card.classList.add("open");
+
+}
+});
+
+
+function login(){
+
+    document.getElementById("msg").innerHTML =
+    "Dear ADUU, ✨ A beautiful soul deserves a beautiful day.<br>May your life always bloom with happiness, love, and endless smiles. ❤️";
+
+    setTimeout(function(){
+
+        window.location.href="wishes.html";
+
+    },3000);
+
+}
+</script>
+
+</body>
+</html>   
